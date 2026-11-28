@@ -2,6 +2,7 @@
 variable "project_id" {
   description = "GCP Project ID"
   type        = string
+  default     = "active-cable-448606-g5"
 }
 
 variable "region" {
