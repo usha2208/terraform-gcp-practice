@@ -1,8 +1,6 @@
 name: Terraform GCP Deployment
 
 on:
-  
-
   workflow_dispatch:
 
 permissions:
@@ -41,39 +39,3 @@ jobs:
 
       - name: Terraform Plan
         run: terraform plan -input=false -no-color
-
-  terraform-apply:
-    name: Terraform Apply
-    needs: terraform-plan
-
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-
-    runs-on: ubuntu-latest
-
-    environment: production
-
-    concurrency:
-      group: terraform-gcp-production
-      cancel-in-progress: false
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Authenticate to GCP
-        uses: google-github-actions/auth@v2
-        with:
-          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
-
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-
-      - name: Terraform Init
-        run: terraform init -input=false
-
-      - name: Terraform Plan
-        run: terraform plan -input=false -out=tfplan
-
-      - name: Terraform Apply
-        run: terraform apply -input=false tfplan
