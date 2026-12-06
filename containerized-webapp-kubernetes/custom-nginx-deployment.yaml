@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: custom-nginx-webapp:v1
+          image: custom-nginx-webapp:v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
